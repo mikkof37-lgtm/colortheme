@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socket.io Color Mode App</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s ease;
+      color: white;
+    }
+    h1 {
+      margin-top: 50px;
+      color: #fff;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    #light { background-color: #f0f0f0; color: #333; }
+    #random { background-color: #4caf50; color: white; }
+    #dark { background-color: #222; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Choose a Color Mode</h1>
+  <button id="light">Light Mode</button>
+  <button id="random">Random Mode</button>
+  <button id="dark">Dark Mode</button>
+  <script>
+    const socket = io();
+    const lightBtn = document.getElementById('light');
+    const randomBtn = document.getElementById('random');
+    const darkBtn = document.getElementById('dark');
+    function randomColor() {
+      const rgb = ['a','b','c','d','e','f','0','1','2','3','4','5','6','7','8','9'];
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        let x = Math.floor(Math.random() * 16);
+        color += rgb[x];
+      }
+      return color;
+    }
+    lightBtn.onclick = () => socket.emit('changeColor', '#ffffff');
+    darkBtn.onclick = () => socket.emit('changeColor', '#111111');
+    randomBtn.onclick = () => socket.emit('changeColor', randomColor());
+    socket.on('updateColor', (color) => {
+      document.body.style.backgroundColor = color;
+    });
+  </script>
+</body>
+</html>
